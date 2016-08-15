@@ -63,7 +63,7 @@ High `max_features` means that the trees in the random forest will be quite simi
 Low `max_features` means that the trees in the random forest will be quite different, and thus each tree might need to be very deep in order to fit the data well.  
 * `max_depth`: pre-pruning parameter
 * `random_state`: important to set if you want to have reproducible results.
-* `n_jobs`: number of cores to use. more cores result in linear speed-up. To use all cores set 'n_jobs = -1'  
+* `n_jobs`: number of cores to use. more cores result in linear speed-up. To use all cores set `n_jobs = -1`  
 
 ## Gradient Boosting 
 
@@ -99,9 +99,28 @@ Small `C` means very restricted model, where each data point can only have very 
 A small `gamma` means large radius for the Gaussian kernel, and many points are considered close-by, which is reflected by very smooth decision boundary, thus high model complexity.
 Large `gamma` implies that the boundary will vary slowly, which yields to low model complexity.  
 `gamma` and `C` both control the model complexity and should be adjusted together. 
+
+SVMs are very sensitive to the settings of the parameters, and to the scaling of the data. They require all features to vary on similar scale. As SVMs require careful preprocessing and parameter tuning, most people don't use them but instead use tree-based models. Also they might be tricky to explain to non-experts. 
+
+A common rescaling method to preprocess data for SVMs is `MinMaxScaler`. 
+
 # Neural Networks 
 
 Can build very complex models, in particular for large datasets. Sensitive to scaling of the data, and to the choice of parameters. Large models need a long time to train.  
+
+Important parameters:
+* Number of hidden layers
+* Number of nodes in each hidden layer:  
+* regularisation parameter `alpha`
+
+An important property to keep in mind is that NN's initial weights are set randomly, and this random initialisation affects the model that is being learned. 
+
+One way to introspect what was learned is to look at the weights in the model.
+
+_Advantages:_ able to capture information in large datasets and build complex models. Given enough time, data, parameter tuning, NN often beat other machine learning algorithms. 
+
+_Disadvantages:_ Often take a long time to train. Require careful preprocessing, similarly to SVMs, work best with 'homogenous' data. 
+  
 
 # Uncertainty estimates from classifiers    
 
