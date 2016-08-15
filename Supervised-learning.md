@@ -14,7 +14,9 @@ Good first-try algorithm, good for large datasets, good for very high-dimensiona
 
 For datasets with many features, linear models can be very powerful. In particular, if you have more features than training data points, any target can be perfectly modelled as a linear function. In low dimensions, linear models seem very restrictive, but gain in power for higher dimensions, in which case guarding against overfitting becomes increasingly important. 
 
-There is lots of linear models. They are all differ in two ways: 1) loss function, 2) regularisation.   
+There is lots of linear models. They are all differ in two ways: 
+* loss function
+* regularisation 
 
 ## Linear Regression (OLS)
 
@@ -37,8 +39,8 @@ Good for very large, high-dimensional sparse data, and relatively robust to para
 Very fast, invariant to scaling of the data, can be visualised well and explained easily (by non-experts).    
 
 Two ways to prevent overfitting: 
-1) pre-pruning: stopping the creation of the tree
-2) post-pruning (or just pruning): building the tree but then removing or collapsing nodes that contain little information. Ways to do this are, limiting the maximum depth of the tree, limiting maximum number of leaves, requiring a minimum number of points in a node to keep splitting it. 
+* pre-pruning: stopping the creation of the tree
+* post-pruning (or just pruning): building the tree but then removing or collapsing nodes that contain little information. Ways to do this are, limiting the maximum depth of the tree, limiting maximum number of leaves, requiring a minimum number of points in a node to keep splitting it. 
 
 The main downside is that even with with regularisation techniques, decision trees tend to overfit and provide poor generalisation bounds.    
 
@@ -55,7 +57,7 @@ Setting different random states can drastically change the model that is built, 
 They don't perform well on very high-dimensional sparse data (such as text). They require more memory and are slower to train and to predict than linear models.
 
 Important parameters: 
-* 'n_estimators': number of trees. The larger, the more robust (reducing overfitting), but also need more memory and more time to train.     
+* '''n_estimators''': number of trees. The larger, the more robust (reducing overfitting), but also need more memory and more time to train.     
 * 'max_features': varies between '1' and 'n_features'. 
 High 'max_features' means that the trees in the random forest will be quite similar thus will be able to fit the data easily, using the most distinctive features.  
 Low 'max_features' means that the trees in the random forest will be quite different, and thus each tree might need to be very deep in order to fit the data well.  
