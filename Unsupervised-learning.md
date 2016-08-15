@@ -29,10 +29,29 @@ it goes without saying that one should apply the same transformation to test as 
 
 ## PCA (Principal Component Analysis)
 
+Rotates the dataset so that features will be uncorrelated using the following steps: 
+* First, pick the direction of maximal variance (direction containing most of information)
+* Then, pick the direction of maximal variance while being orthogonal to the first direction. 
+
+The directions found are called _principal components_.
+
+One can use PCA for dimensionality reduction and feature extraction. One way to look at PCA is some sort of reconstruction of the original data using only some components. The disadvantage is that it is often hard to interpret the found directions in a meaningful way.
+
 ## NMF (Non-negative Matrix Factorization) 
+
+Works similar to PCA, but one wants components and coefficients to be non-negative. Thus this method can only be applied to data where each feature is nonnegative.  It seeks to decompose data into a non-negative weighted sum. This helpful for data that is created as an addition of several independent sources, such as audio tracks, speech. NMF can identify the original components that make up the combined data.  
 
 ## Manifold learning with t-SNE
 
+As the example of the labeled faces in the wild highlights, PCA limits its usefulness when there are more complex mappings at play. In this case _manifold learning_ provides better visualisation. Manifold learning is useful for exploratory data analysis but rarely used if the final goal is supervised learning as it doesn't allow transformation of the newly produced data. The most common manifold learning algorithm is called _t-SNE_. 
+
+_t-SNE_ works as follows:
+* starts with random 2-dim representation of the data. 
+* then, pushes data closer together that are close in the original dataset, and pushes points far apart for points that are far in the original dataset (while putting more emphasis on points that are close together, "it tries to preserve neighbourhoods of points").
+
+Tuning parameters: `perplexity` and `early_exaggeration`, usually the effects are minor and the default setting works well most of the time. 
+
+  
 # Clustering 
 
 ## k-Means clustering 
