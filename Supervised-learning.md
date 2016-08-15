@@ -1,6 +1,8 @@
 # k-Nearest Neighbor
 
-For small datasets, good as baseline, easy to explain
+For small datasets, good as baseline, easy to explain.
+
+When using nearest neighbours, it's important to preprocess the data. It does not perform well on dataset with many features (hundreds or more). It does particularly badly for sparse datasets, aka datasets where most features are zero most of the time. While it is an easy-to-understand algorithm, it is not often used in practice due to being slow, and its inability to handle many features.  
 
 ## k-Neighbors Classification
 
@@ -8,7 +10,11 @@ For small datasets, good as baseline, easy to explain
 
 # Linear Models 
 
-Good first-try algorithm, good for large datasets, good for very high-dimensional data 
+Good first-try algorithm, good for large datasets, good for very high-dimensional data.
+
+For datasets with many features, linear models can be very powerful. In particular, if you have more features than training data points, any target can be perfectly modelled as a linear function. In low dimensions, linear models seem very restrictive, but gain in power for higher dimensions, in which case guarding against overfitting becomes increasingly important. 
+
+There is lots of linear models. They are all differ in two ways: 1) loss function, 2) regularisation.   
 
 ## Linear Regression (OLS)
 
@@ -22,11 +28,19 @@ Good first-try algorithm, good for large datasets, good for very high-dimensiona
 
 # Naive Bayes Classifiers 
 
-Only for classification. Faster than linear models, good for very large, high-dimensional data. Often less accurate than linear models. 
+Only for classification. Faster than linear models. However the price to pay is that generalization performance slightly worse than linear models. 
+
+Good for very large, high-dimensional sparse data, and relatively robust to parameters.
 
 # Decision Trees 
 
-Very fast, don't need scaling of the data, can be visualized and easily explained.    
+Very fast, invariant to scaling of the data, can be visualised well and explained easily (by non-experts).    
+
+Two ways to prevent overfitting: 
+1) pre-pruning: stopping the creation of the tree
+2) post-pruning (or just pruning): building the tree but then removing or collapsing nodes that contain little information. Ways to do this are, limiting the maximum depth of the tree, limiting maximum number of leaves, requiring a minimum number of points in a node to keep splitting it. 
+
+The main downside is that even with with regularisation techniques, decision trees tend to overfit and provide poor generalisation bounds.    
 
 # Ensembles of Decision Trees
 
@@ -34,9 +48,40 @@ Very fast, don't need scaling of the data, can be visualized and easily explaine
 
 Nearly always perform better than a single decision tree, very robust and powerful. Don't need scaling of data. Not good for very high-dimensional sparse data. 
 
+Among most widely used algorithms. Often work well without heavy tuning of the parameters, and don't require scaling of the data. Random forests share all of the benefits of decision trees, while making up for some of their deficiencies.
+
+Setting different random states can drastically change the model that is built, thus the more trees there are in the forest, the more robust it will be against the choice of random state. 
+
+They don't perform well on very high-dimensional sparse data (such as text). They require more memory and are slower to train and to predict than linear models.
+
+Important parameters: 
+* 'n_estimators': number of trees. The larger, the more robust (reducing overfitting), but also need more memory and more time to train.     
+* 'max_features': varies between '1' and 'n_features'. 
+High 'max_features' means that the trees in the random forest will be quite similar thus will be able to fit the data easily, using the most distinctive features.  
+Low 'max_features' means that the trees in the random forest will be quite different, and thus each tree might need to be very deep in order to fit the data well.  
+* 'max_depth': pre-pruning parameter
+* 'random_state': important to set if you want to have reproducible results.
+* 'n_jobs': number of cores to use. more cores result in linear speed-up. To use all cores set 'n_jobs = -1'  
+
 ## Gradient Boosting 
 
+gradient boosting works by building trees in serial manner, where each tree tries to correct the mistakes of the previous one. They often use very shallow trees. The main idea is to combine many simple models (_weak learners_). 
+
+They frequently win machine learning competitions.  
+
 Often slightly more accurate than random forest. Slower to train but faster to predict than random forest, and smaller in memory. Need more parameter tuning than random forest. 
+
+Parameters:
+* pre-pruning 
+* 'n_estimators': number of trees in the ensemble. The higher, the higher the model complexity.  
+* 'learning_rate': controls how strongly each tree tries to correct the mistakes of the previous trees. 
+High 'learning_rate' leads to complex models. Lower 'learning_rate' means that more trees are needed to build a model of similar complexity. 
+
+Common approach is to first use random forest. If it works well, but one wants to squeeze out the last percentages of accuracy from the machine learning model, moving to gradient boosting often helps. 
+
+One often tries to fit 'n_estimators' first depending on time and memory budget, and then search over different 'learning_rate' 's.
+
+As with most of tree-based models, it often does not work well on high-dimensional sparse data.
 
 # Kernelized Support Vector Machines 
 
