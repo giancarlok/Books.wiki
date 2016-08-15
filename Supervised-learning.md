@@ -57,7 +57,7 @@ Setting different random states can drastically change the model that is built, 
 They don't perform well on very high-dimensional sparse data (such as text). They require more memory and are slower to train and to predict than linear models.
 
 Important parameters: 
-* '''n_estimators''': number of trees. The larger, the more robust (reducing overfitting), but also need more memory and more time to train.     
+* `n_estimators`: number of trees. The larger, the more robust (reducing overfitting), but also need more memory and more time to train.     
 * 'max_features': varies between '1' and 'n_features'. 
 High 'max_features' means that the trees in the random forest will be quite similar thus will be able to fit the data easily, using the most distinctive features.  
 Low 'max_features' means that the trees in the random forest will be quite different, and thus each tree might need to be very deep in order to fit the data well.  
