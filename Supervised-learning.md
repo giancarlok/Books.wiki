@@ -112,15 +112,21 @@ Important parameters:
 * Number of hidden layers
 * Number of nodes in each hidden layer:  
 * regularisation parameter `alpha`
+* activation function 
+* 'algorithm' parameter: optimisation procedure that explains how the model is being learned. Examples are `l-bfgs`, `adam` (most common, works well in most situations), `sgd`
 
+
+The get an idea of the model complexity, it's a good idea to calculate the number of coefficients being learned.  
 An important property to keep in mind is that NN's initial weights are set randomly, and this random initialisation affects the model that is being learned. 
 
 One way to introspect what was learned is to look at the weights in the model.
 
 _Advantages:_ able to capture information in large datasets and build complex models. Given enough time, data, parameter tuning, NN often beat other machine learning algorithms. 
 
-_Disadvantages:_ Often take a long time to train. Require careful preprocessing, similarly to SVMs, work best with 'homogenous' data. 
+_Disadvantages:_ Often take a long time to train. Require careful preprocessing, similarly to SVMs, work best with 'homogenous' data. Ideally, all input features should have a mean of zero and variance of one. 
   
+Common procedure: Start with one or two layers, then increase the network so that it is large enough to overfit (making sure that the task can actually be learned), then shrink the network or increase `alpha` to add some regularisation (cf. skinny jeans analogy) 
+
 
 # Uncertainty estimates from classifiers    
 
