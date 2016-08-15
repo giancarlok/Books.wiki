@@ -91,3 +91,20 @@ The way agglomerative clustering algorithms differ is the way they measure "simi
 _Ward_  works on most datasets, whereas _average_ or _complete_ might work better if clusters have very dissimilar number of members.  
 
 ## DBSCAN 
+
+stands for "Density-based spatial clustering of applications with noise". It identifies points located in "crowded" regions of the feature space (referred to as _dense_ regions). It relies on the idea that clusters from dense regions in the data (whose points are called _core samples_), separated by regions that are rather empty. 
+
+DBSCAN has two parameters `min_samples` and `eps`, and works as follows:
+* picks a point to start with.
+* if there are at least `min_samples` within distance of `eps` to the given data point, then the data point is declared _core sample_, otherwise it is declared _noise_. 
+* If the original point was a _core sample_, every point within `eps` is assigned to the same cluster (if not already done) and checked whether it is a `core_sample` itself. If so, one continues and the cluster grows. If not another yet unvisited point is picked, and the procedure is repeated again. 
+
+In the end there will be core points, points that are within `eps` distance of the core points (boundary points ), and noise. When running multiple times, the clustering of the core points is always the same, however a boundary point might be neighbour to core samples of more than one cluster. Thus the cluster membership depends on the order in which points are visited. 
+
+Increasing `eps` leads to bigger and fewer clusters. Increasing `min_samples` leads to fewer core points, and more points labeled as noise. The former is the more important parameter. 
+
+In contrast to k-Means DBSCAN doesnt require to specify the number of clusters explicitly, but only requires `eps` to be specified which seems to be easier especially after a rescaling such as `StandardScaler` or `MinMaxScaler`. 
+
+## Evaluation of clustering algorithms 
+
+    
