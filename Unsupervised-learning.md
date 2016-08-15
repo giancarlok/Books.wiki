@@ -60,4 +60,15 @@ _Disadvantages_:
 
 ## Agglomerative clustering 
 
+Refers to collection of clustering algorithms built on the same principle:
+* First, declare each point being its own cluster.
+* Then, merge the two most similar clusters until some stopping criterion (usually the number of clusters).
+
+The way agglomerative clustering algorithms differ is the way they measure "similarity" (_linkage_ criterion):
+* _ward_, default choice. Picks two clusters to merge, if when merged the variance within clusters increases the least. 
+* _average_, merges two clusters that have smallest average distance between all their points. 
+* _complete_, merges two clusters that have smallest maximum distance between their points. 
+
+_Ward_  works on most datasets, whereas _average_ or _complete_ might work better if clusters have very dissimilar number of members.  
+
 ## DBSCAN 
