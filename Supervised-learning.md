@@ -87,6 +87,14 @@ As with most of tree-based models, it often does not work well on high-dimension
 
 Powerful for medium-sized datasets of features with similar meaning. Needs scaling of data, sensitive to parameters. 
 
+Parameters:
+
+* regularisation parameter 'C': Large 'C', results in a more complex model. Small 'C' means very restricted model, where each data point can only have very restricted influence. Increasing 'C', allows points to have stronger influence on the model.   
+* choice of kernel
+* kernel-specific parameters: the most common one is 'rbf' kernel, which has only one parameter, namely 'gamma', which is the inverse of the width of the Gaussian kernel. 
+A small 'gamma' means large radius for the Gaussian kernel, and many points are considered close-by, which is reflected by very smooth decision boundary, thus high model complexity.
+Large 'gamma' implies that the boundary will vary slowly, which yields to low model complexity.  
+'gamma' and 'C' both control the model complexity and should be adjusted together. 
 # Neural Networks 
 
 Can build very complex models, in particular for large datasets. Sensitive to scaling of the data, and to the choice of parameters. Large models need a long time to train.  
