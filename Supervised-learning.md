@@ -98,6 +98,8 @@ Small `C` means very restricted model, where each data point can only have very 
 * kernel-specific parameters: the most common one is `rbf` kernel, which has only one parameter, namely `gamma`, which is the inverse of the width of the Gaussian kernel. 
 A small `gamma` means large radius for the Gaussian kernel, and many points are considered close-by, which is reflected by very smooth decision boundary, thus high model complexity.
 Large `gamma` implies that the boundary will vary slowly, which yields to low model complexity.  
+
+
 `gamma` and `C` both control the model complexity and should be adjusted together. 
 
 SVMs are very sensitive to the settings of the parameters, and to the scaling of the data. They require all features to vary on similar scale. As SVMs require careful preprocessing and parameter tuning, most people don't use them but instead use tree-based models. Also they might be tricky to explain to non-experts. 
