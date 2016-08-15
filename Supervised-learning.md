@@ -58,12 +58,12 @@ They don't perform well on very high-dimensional sparse data (such as text). The
 
 Important parameters: 
 * `n_estimators`: number of trees. The larger, the more robust (reducing overfitting), but also need more memory and more time to train.     
-* 'max_features': varies between '1' and 'n_features'. 
-High 'max_features' means that the trees in the random forest will be quite similar thus will be able to fit the data easily, using the most distinctive features.  
-Low 'max_features' means that the trees in the random forest will be quite different, and thus each tree might need to be very deep in order to fit the data well.  
-* 'max_depth': pre-pruning parameter
-* 'random_state': important to set if you want to have reproducible results.
-* 'n_jobs': number of cores to use. more cores result in linear speed-up. To use all cores set 'n_jobs = -1'  
+* `max_features`: varies between `1` and `n_features`. 
+High `max_features` means that the trees in the random forest will be quite similar thus will be able to fit the data easily, using the most distinctive features.  
+Low `max_features` means that the trees in the random forest will be quite different, and thus each tree might need to be very deep in order to fit the data well.  
+* `max_depth`: pre-pruning parameter
+* `random_state`: important to set if you want to have reproducible results.
+* `n_jobs`: number of cores to use. more cores result in linear speed-up. To use all cores set 'n_jobs = -1'  
 
 ## Gradient Boosting 
 
@@ -75,9 +75,12 @@ Often slightly more accurate than random forest. Slower to train but faster to p
 
 Parameters:
 * pre-pruning 
-* 'n_estimators': number of trees in the ensemble. The higher, the higher the model complexity.  
-* 'learning_rate': controls how strongly each tree tries to correct the mistakes of the previous trees. 
-High 'learning_rate' leads to complex models. Lower 'learning_rate' means that more trees are needed to build a model of similar complexity. 
+* `n_estimators`: number of trees in the ensemble. The higher, the higher the model complexity.  
+* `learning_rate`: controls how strongly each tree tries to correct the mistakes of the previous trees. 
+
+High `learning_rate` leads to complex models. 
+
+Lower `learning_rate` means that more trees are needed to build a model of similar complexity. 
 
 Common approach is to first use random forest. If it works well, but one wants to squeeze out the last percentages of accuracy from the machine learning model, moving to gradient boosting often helps. 
 
