@@ -13,6 +13,17 @@ The power of a feature representation largely depends on the model that is being
 
 * Linear models can only model linear relationships. One way to make linear models more powerful on continuous data is to use _binning_ (or _discretization_) of the feature to split it up into multiple features as follows: 
 
+`blurb= np.linspace(-3,3,11)` creates 10 equally spaced bins in the interval [-3,3].
+`which_bin = np.digitize(X, bins=blurb)` records for each datapoint which bin it falls into.
+`from sklearn.preprocessing import OneHotEncoder` 
+`encoder.fit(which_bin)` finds the unique values that appear in `which_bin`.
+`X_binned = encoder.transform(which_bin)`
+
+Usually linear models benefit greatly from binning, whereas the performance of tree-based model decreases usually. 
+
+* 
+ 
+
 # Interactions and Polynomials 
 
 # Univariate Non-linear transformations
