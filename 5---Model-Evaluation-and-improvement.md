@@ -1,6 +1,6 @@
 # Cross- validation 
 
-For _k-fold cross validation_, one splits the dataset into $k$ roughly equally sized sets ($k$ to be specified), also called _folds_, then the sequence of models is trained on the whole dataset with one fold removed, and tested on the removed fold. For each model one computes and stores the accuracy, and keeps going until all folds have been selected once. One then computes the arithmetic mean of all the accuracies. The choice of a specific _fold_, is called a _split_. 
+For _k-fold cross validation_, one splits the dataset into _k_ roughly equally sized sets (_k_ to be specified), also called _folds_, then the sequence of models is trained on the whole dataset with one fold removed, and tested on the removed fold. For each model one computes and stores the accuracy, and keeps going until all folds have been selected once. One then computes the arithmetic mean of all the accuracies. The choice of a specific _fold_, is called a _split_. 
 
 It's pretty interesting to see whether the choices of splits produce a high variation in accuracies, which would imply that the accuracy of the model is very dependant on the particular folds used for training (but could of course also be a consequence of the dataset being too small). Having multiple splits provides some information about how sensitive the model(s) are to the selection of the training set. 
 
