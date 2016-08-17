@@ -16,7 +16,10 @@
  
 # Testing production systems 
 
+One mainly distinguishes between _offline testing_ and _online testing_.
 
+* _offline testing_, is evaluating predictions on a test set collected beforehand.
+* _online testing_, is done when being user-faced. Users interact with the learning system on a ongoing basis auch as a website, which allows one to employ _A/B testing_, selecting a portion of users with algorithm A, evaluated against the other portion of users with Algorithm B. One can further refine the strategy and match algorithms to segments of users in an optimal way. For further reading: http://shop.oreilly.com/product/0636920027393.do     
  
 
  
