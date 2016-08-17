@@ -1,6 +1,6 @@
 # Types of text data 
 
-# Bag of words 
+# Bag of words 
 
 # Stop-words 
 
