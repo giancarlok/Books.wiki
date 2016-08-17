@@ -23,6 +23,8 @@ One mainly distinguishes between _offline testing_ and _online testing_.
  
 # Building own estimator
 
+http://danielhnyk.cz/creating-your-own-estimator-scikit-learn/
+
 # Where to go from here 
 
 ## Further reading 
